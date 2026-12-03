@@ -1,6 +1,6 @@
 # revenue at risk for the ensemble's battery plan, runs daily after 11_battery.R
 # scenarios: past days' 24-hour errors through the day's plan, four ways (hs, fhs, normal, ewma)
-# rule set before running: calibrated = kupiec, christoffersen and acerbi-szekely p >= 0.05, then lowest fz0
+# rule: calibrated = kupiec, christoffersen and acerbi-szekely p >= 0.05, then lowest fz0
 # ewma was added after the other three failed, so the live days are its real test
 
 library(dplyr)

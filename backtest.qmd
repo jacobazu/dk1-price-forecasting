@@ -280,7 +280,7 @@ if (has_risk) {
 ::: {.card title="How it works"}
 
 Past days' errors run through the day's plan in four ways: as they were, scaled by last week's volatility, a
-normal distribution, and scaled by an EWMA. Rule set before running: pass Kupiec, Christoffersen and
+normal distribution, and scaled by an EWMA. Rule: pass Kupiec, Christoffersen and
 Acerbi-Székely at 5%, then the lowest FZ0 score. EWMA was added after the first three failed, so the live days
 are its real test.
 

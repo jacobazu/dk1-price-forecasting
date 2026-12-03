@@ -1,4 +1,4 @@
-# neural networks for tomorrow's 24 prices, in pytorch. rules, set 11 nov 2026 before any test run:
+# neural networks for tomorrow's 24 prices, in pytorch. rules (11 nov 2026):
 # - test days: the 377 backtest days in existing.csv (1 oct 2025 to 9 nov 2026), each candidate run once on them
 # - settings chosen only on every 7th day from 1 oct 2024 to 30 sep 2025, lowest mae wins, then frozen
 # - scored in compare.py: mae alone, and as a fourth member next to bmt-x, lear-x and xgboost-x (all with gas),

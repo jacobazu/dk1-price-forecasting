@@ -1,4 +1,4 @@
-# -x models with german weather too, vs 09b_weather.R. rule set before: use it if mae drops with p < 0.05
+# -x models with german weather too, vs 09b_weather.R. rule: use it if mae drops with p < 0.05
 # result: ensemble mae 19.05 -> 16.98 (-10.9%, p < 0.001), used from the forecast for 14 oct 2026
 
 library(dplyr)

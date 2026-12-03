@@ -93,7 +93,7 @@ bmtx_f  <- safe("BMT-X gas",  \() bmtx_forecast_day(features, exog, d, fuel_grou
 learx_f <- safe("LEAR-X gas", \() learx_forecast_day(features, exog, d, fuel_groups))
 xgbx_f  <- safe("XGBoost-X gas", \() xgb_day("xgbx", exog[fuel_groups]))
 # challenger from 12 nov 2026: lear-x with gas, prices and inputs scaled over 4 years instead of 2, trained on the same days.
-# chosen on the tuning days before any test day (jacobazu/dk1-model-comparison, windows/). decided 1 mar 2027
+# chosen on the tuning days (jacobazu/dk1-model-comparison, windows/). decided 1 mar 2027
 learx_f4y <- safe("LEAR-X gas 4y", \() learx_forecast_day(features, exog, d, fuel_groups, scale_window = 1460))
 fuel_bias <- safe("Gas bias", \() {
   past <- all_forecasts("ensemble_fuel") |> transmute(date, hour, actual, forecast = ensemble_fuel) |> filter(!is.na(forecast))
