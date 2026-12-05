@@ -12,9 +12,6 @@ format:
       - icon: github
         href: https://github.com/jacobazu/dk1-price-forecasting
     include-in-header:
-      - text: |
-          <link rel="preconnect" href="https://fonts.googleapis.com">
-          <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
       - file: stale.html
 execute:
   echo: false
@@ -200,7 +197,7 @@ if (nrow(acc_live) > 0) {
   a <- acc_live |> arrange(desc(mae)) |> mutate(model = factor(model, model))
   plot_ly(a, y = ~model, x = ~mae, type = "bar", orientation = "h",
           marker = list(color = unname(unlist(model_colors[a$m]))),
-          text = ~sprintf("%.0f · %.0f%% of price", mae, pct), textposition = "outside", cliponaxis = FALSE,
+          text = ~sprintf("%.0f, %.0f%% of price", mae, pct), textposition = "outside", cliponaxis = FALSE,
           hovertemplate = "%{y}: %{x:.1f} €/MWh<extra></extra>") |>
     layout(xaxis = list(title = "", range = c(0, max(a$mae) * 1.45), gridcolor = "#f0ece8"), yaxis = list(title = ""),
            margin = list(l = 10, r = 10, t = 5, b = 25), paper_bgcolor = "rgba(0,0,0,0)", plot_bgcolor = "rgba(0,0,0,0)",

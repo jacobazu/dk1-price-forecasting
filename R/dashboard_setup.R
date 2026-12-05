@@ -131,7 +131,7 @@ chart_layout <- function(p, models = NULL, xtitle = "", n_fixed = 1, per_model =
   p <- p |>
     layout(paper_bgcolor = "rgba(0,0,0,0)",
            plot_bgcolor  = "rgba(0,0,0,0)",
-           font = list(family = "Instrument Sans, Segoe UI, Helvetica Neue, Arial, sans-serif", color = grey),
+           font = list(family = "system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif", color = grey),
            xaxis = list(title = xtitle, showgrid = FALSE, zeroline = FALSE, color = grey,
                         linecolor = "#e7e5e4"),
            yaxis = list(title = "", color = grey, gridcolor = "#f0ece8",
@@ -510,7 +510,7 @@ strip_svg <- function(m) {
 }
 strip_val <- function(m) { d <- day_hits(m); if (is.null(d)) "–" else sprintf("%.0f%%", 100 * sum(d$inside) / sum(d$n)) }
 strip_html <- paste0(vapply(line_models, \(m) sprintf(
-  "<div class='risk-m' data-m='%s'%s><div class='kpi-value'>%s<span class='kpi-unit'>of hours · aim 90%%</span></div>%s</div>",
+  "<div class='risk-m' data-m='%s'%s><div class='kpi-value'>%s<span class='kpi-unit'>of hours, aim 90%%</span></div>%s</div>",
   m, if (m == main) "" else " style='display:none'", strip_val(m), strip_svg(m)), ""), collapse = "")
 
 # range text and tables
@@ -715,7 +715,7 @@ neighbour_map <- function() {
     add_text(data = lab, x = ~lx, y = ~ly, text = ~txt, textposition = ~pos, showlegend = FALSE, hoverinfo = "skip",
              textfont = list(color = ink, size = 14)) |>
     layout(annotations = ann, paper_bgcolor = "rgba(0,0,0,0)", plot_bgcolor = "rgba(0,0,0,0)",
-           font = list(family = "Instrument Sans, Segoe UI, Helvetica Neue, Arial, sans-serif", color = grey),
+           font = list(family = "system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif", color = grey),
            xaxis = list(visible = FALSE, range = c(-2.6, 2.6)), yaxis = list(visible = FALSE, range = c(-1.95, 1.95), scaleanchor = "x"),
            margin = list(l = 0, r = 0, t = 0, b = 0), hoverlabel = list(bgcolor = "#ffffff", font = list(color = ink))) |>
     config(displayModeBar = FALSE)
@@ -738,7 +738,7 @@ cable_strips <- function(days = 3) {
   })
   subplot(plots, nrows = 3, shareX = TRUE, margin = c(0.05, 0.05, 0.07, 0.07)) |>
     layout(paper_bgcolor = "rgba(0,0,0,0)", plot_bgcolor = "rgba(0,0,0,0)", margin = list(t = 25, l = 30, r = 10, b = 20),
-           font = list(family = "Instrument Sans, Segoe UI, Helvetica Neue, Arial, sans-serif", color = grey)) |>
+           font = list(family = "system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif", color = grey)) |>
     config(displayModeBar = FALSE)
 }
 
@@ -751,12 +751,12 @@ gap_chart <- function() {
     left_join(zones, by = "id") |> arrange(mean_gap) |> mutate(name = factor(name, name))
   lim <- max(abs(g$mean_gap), 5) * 1.35
   plot_ly(g, y = ~name, x = ~mean_gap, type = "bar", orientation = "h", marker = list(color = "#c0800c", cornerradius = 4),
-          text = ~sprintf("%+.0f € · apart %.0f%% of hours", mean_gap, 100 * apart), textposition = "outside", cliponaxis = FALSE,
+          text = ~sprintf("%+.0f €, apart %.0f%% of hours", mean_gap, 100 * apart), textposition = "outside", cliponaxis = FALSE,
           textfont = list(color = ink), hovertemplate = "DK1 minus %{y}: %{x:+.1f} €/MWh<extra></extra>") |>
     layout(xaxis = list(range = c(-lim, lim), zeroline = TRUE, zerolinecolor = ink, zerolinewidth = 1.5, ticksuffix = " €",
                         gridcolor = "#f0ece8", title = "", color = grey),
            yaxis = list(title = "", color = ink), bargap = 0.45, margin = list(l = 10, r = 10, t = 5, b = 25),
            paper_bgcolor = "rgba(0,0,0,0)", plot_bgcolor = "rgba(0,0,0,0)",
-           font = list(family = "Instrument Sans, Segoe UI, Helvetica Neue, Arial, sans-serif", color = grey)) |>
+           font = list(family = "system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif", color = grey)) |>
     config(displayModeBar = FALSE)
 }
