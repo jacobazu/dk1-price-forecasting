@@ -614,14 +614,14 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>', format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")), "stale.html")
 
-# summary for the desk page (jacobazu.github.io/desk), which pulls every project into one book
+# summary for the desk page (jacobq.dk/desk), which pulls every project into one book
 desk_30 <- scored_all |> filter(date >= latest - 30) |> transmute(actual, f = .data[[main]], naive = naive_mix)
 desk_tr <- trust(main)
 desk_top <- (fan_wide(main) |> filter(hour %in% tile_fc$hour) |> mutate(w = q0.95 - q0.05) |> arrange(desc(w)))[1, ]
 desk_bias <- mean(desk_30$actual - desk_30$f)
 desk_skill <- 1 - mean(abs(desk_30$actual - desk_30$f)) / mean(abs(desk_30$actual - desk_30$naive), na.rm = TRUE)
 desk <- list(
-  name = "Day-ahead price forecast", url = "https://jacobazu.github.io/dk1-price-forecasting/",
+  name = "Day-ahead price forecast", url = "https://jacobq.dk/dk1-price-forecasting/",
   updated = format(Sys.time(), "%Y-%m-%dT%H:%MZ", tz = "UTC"),
   status = list(ok = latest >= as_date(with_tz(Sys.time(), "Europe/Copenhagen")), text = paste("Forecast for", format(latest, "%a %d %b"), "made", format(made_dk, "%a %H:%M"))),
   forecast = list(date = format(latest), mean = round(mean(tile_fc[[main]])),

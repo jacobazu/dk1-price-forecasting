@@ -2,7 +2,7 @@
 
 Every morning before the noon auction this forecasts tomorrow's hourly day-ahead prices in DK1 (western Denmark). Each forecast is saved, never changed, and scored once the prices are known. It all runs on GitHub Actions.
 
-Dashboard: [jacobazu.github.io/dk1-price-forecasting](https://jacobazu.github.io/dk1-price-forecasting)
+Dashboard: [jacobq.dk/dk1-price-forecasting](https://jacobq.dk/dk1-price-forecasting)
 
 Methods: [one page (PDF)](notes/method.pdf)
 
@@ -27,8 +27,8 @@ Saved next to the ensemble before each auction, but not shown as the forecast. E
 
 - The ensemble with the gas price as an input, with and without a bias correction (from 14 Oct 2026).
 - The same with the price scaling fitted on four years instead of two (from 12 Nov 2026).
-- Chronos-2 and a PyTorch network with the ensemble, and Timestral with the ensemble, from the [model comparison](https://jacobazu.github.io/models/) (from 13 Nov 2026).
-- LEAR-X and XGBoost-X on prices relative to the gas price, BMT-X as it is (from 14 Nov 2026). A fix for forecasts that run too low since prices and gas doubled: on 405 days the error fell from 17.9 to 16.3 and the bias from +7.0 to +3.8. [Test and result](https://github.com/jacobazu/dk1-model-comparison/blob/main/level/RESULT.md).
+- Chronos-2 and a PyTorch network with the ensemble, and Timestral with the ensemble, from the [model comparison](https://jacobq.dk/models/) (from 13 Nov 2026).
+- LEAR-X and XGBoost-X on prices relative to the gas price, BMT-X as it is (from 14 Nov 2026). A fix for forecasts that run too low since prices and gas doubled: on 405 days the error fell from 17.9 to 16.3 and the bias from +7.0 to +3.8. [Test and result](https://codeberg.org/jacobazu/dk1-model-comparison/src/branch/main/level/RESULT.md).
 
 The challengers from 13 and 14 Nov get one early check on 15 Dec 2026 (p < 0.01). Otherwise they are all judged on 1 Mar 2027 and replace the ensemble only if their live MAE is lower with p < 0.05.
 

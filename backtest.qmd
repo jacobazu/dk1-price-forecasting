@@ -5,12 +5,12 @@ format:
     theme: [cosmo, theme.scss]
     embed-resources: true
     nav-buttons:
-      - text: jacobazu.github.io
-        href: https://jacobazu.github.io/
+      - text: jacobq.dk
+        href: https://jacobq.dk/
       - text: "Live page"
         href: index.html
-      - icon: github
-        href: https://github.com/jacobazu/dk1-price-forecasting
+      - icon: git
+        href: https://codeberg.org/jacobazu/dk1-price-forecasting
     include-in-header:
       - file: stale.html
 execute:
