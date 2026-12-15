@@ -145,7 +145,9 @@ a:hover { text-decoration: underline; }
 .strip { display: block; margin-top: 6px; max-height: 34px; }
 
 // forecast page
-#fv { max-width: 1280px; margin: 0 auto; padding: 6px 12px 24px; color: #1c1917; }
+#fv { width: 100%; max-width: 1280px; min-width: 0; box-sizing: border-box; margin: 0 auto; padding: 6px 12px 24px; color: #1c1917; }
+// keep the wide chart from stretching the page on phones
+#fv > * { min-width: 0; max-width: 100%; }
 #fv svg { display: block; width: 100%; height: auto; font-family: inherit; font-size: 13.5px; }
 #fv .fv-v { font-size: 16.5px; font-weight: 500; }
 .fv-top { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 14px 28px; margin-bottom: 20px; }
@@ -193,12 +195,14 @@ a:hover { text-decoration: underline; }
 .fv-blk-b u { position: absolute; top: 1px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #1c1917; border: 2px solid #ffffff; box-sizing: border-box; }
 @media (max-width: 900px) {
   .fv-low { grid-template-columns: 1fr; }
-  .fv-stats { grid-template-columns: repeat(2, 1fr); }
+  .fv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fv-stat { padding: 12px 12px 11px; min-width: 0; }
   .fv-stat:nth-child(3) { border-left: none; padding-left: 0; }
   .fv-stat:nth-child(n+3) { border-top: 1px solid #ebe7e3; }
   .fv-top h1 { font-size: 2rem; }
-  .fv-stat b { font-size: 1.6rem; }
-  .fv-chart { overflow-x: auto; }
+  .fv-stat b { font-size: 1.35rem; white-space: normal; }
+  .fv-stat b em { font-size: 0.9rem; }
+  .fv-chart { overflow-x: auto; max-width: 100%; }
   .fv-chart svg { min-width: 760px; }
   .fv-key { margin-left: 0; }
 }
