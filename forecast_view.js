@@ -101,13 +101,18 @@
     const level = wider == null ? null : wider >= 0.7 ? "More than usual" : wider <= 0.3 ? "Less than usual" : "About as usual";
     const ng = Q ? Math.max(...Q.map(neg)) : null, gi = Q ? Q.map(neg).indexOf(ng) : 0;
     const hit = A && Q ? A.filter((p, h) => p >= Q[h][0] && p <= Q[h][18]).length : null;
+    // range against the last 60 days, said from the side it leans
+    const spread = () => {
+      const ws = M.widths, n = ws.length, lo = level == "Less than usual", k = ws.filter(w => lo ? w > wT : w < wT).length;
+      return k == n ? `${lo ? "narrowest" : "widest"} range in the last ${n} days` : `range ${lo ? "narrower" : "wider"} than on ${k} of the last ${n} days`;
+    };
     const stat = (k, v, sub) => `<div class="fv-stat"><span>${k}</span><b>${v}</b><small>${sub}</small></div>`;
-    root.innerHTML = `<div class="fv-top"><h1>${D.day}<small>Forecast saved ${D.made}, before the auction${A ? `. The prices are out: ${hit == null ? "" : `<b>${hit} of 24 hours</b> landed inside the 9-in-10 range, `}the day averaged ${r0(mean(A))} €/MWh` : ""}</small>${A ? "" : `<span class="fv-clock" aria-live="polite"></span>`}</h1>
+    root.innerHTML = `<div class="fv-top"><h1>${D.day}<small>Forecast made ${D.made}${A ? `. The prices are out: ${hit == null ? "" : `<b>${hit} of 24 hours</b> landed inside the 9-in-10 range, `}the day averaged ${r0(mean(A))} €/MWh` : ""}</small>${A ? "" : `<span class="fv-clock" aria-live="polite"></span>`}</h1>
       ${keys.length > 1 ? `<div class="fv-pills">${keys.map(k => `<button data-m="${k}" class="${k == cur ? "on" : ""}">${D.models[k].label}</button>`).join("")}</div>` : ""}</div>
       <div class="fv-stats">
       ${stat("Day average", `${r0(avg)}<em> €/MWh</em>`, "the forecast")}
       ${stat("9 times in 10", M.day ? `${r0(M.day[0])}<em> to </em>${r0(M.day[3])}` : "–", "where the day average should land")}
-      ${stat("Uncertainty", level || "–", level ? `wider range than on ${M.widths.filter(w => w < wT).length} of the last ${M.widths.length} days` : "no range for this model yet")}
+      ${stat("Uncertainty", level || "–", level ? spread() : "no range for this model yet")}
       ${stat("Negative price", ng == null ? "–" : pct(ng), ng == null ? "" : ng < 0.055 ? "chance, in every hour" : `chance at ${hh(gi)}:00, the most likely hour`)}
       </div>
       <div class="fv-chart">${chart(M)}<div class="fv-tip" hidden></div></div>
