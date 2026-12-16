@@ -9,8 +9,8 @@ format:
         href: https://jacobq.dk/
       - text: "Live page"
         href: index.html
-      - icon: git
-        href: https://codeberg.org/jacobazu/dk1-price-forecasting
+      - icon: github
+        href: https://github.com/jacobazu/dk1-price-forecasting
     include-in-header:
       - file: stale.html
 execute:
