@@ -1,6 +1,6 @@
 model,mcs_p,in_mcs
 naive_mix,0,FALSE
-learx,0.0045,FALSE
-bmtx,0.063,FALSE
-xgbx,0.063,FALSE
+learx,0.005,FALSE
+bmtx,0.0615,FALSE
+xgbx,0.0615,FALSE
 ensemble,1,TRUE
